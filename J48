@@ -1,0 +1,84 @@
+import javax.swing.*;
+import java.awt.*;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
+
+/* JSlider
+    Es el componente gráfico de la barra deslizante.
+    Le indicamos su valor mínimo, máximo y dónde debe arrancar.
+
+- El Contrato (ChangeListener): Es la interfaz encargada
+    de escuchar cambios continuos de estado.
+
+- slider.getValue(): Es el método que le pregunta en
+    tiempo real a la barra en qué número exacto se
+    encuentra posicionada la perilla.
+*/
+
+public class J48 {
+    public static void main(String[] args) {
+
+        // 1. Creamos la ventana principal
+        JFrame ventana = new JFrame("j48_ControlDeslizante - Control Deslizante");
+        ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        ventana.setSize(450, 250);
+        ventana.setLayout(new FlowLayout());
+        ventana.setLocationRelativeTo(null);
+
+        // 2. Creamos el primer control deslizante
+        JSlider deslizador = new JSlider(0, 100, 50);
+        deslizador.setMajorTickSpacing(20);
+        deslizador.setPaintTicks(true);
+        deslizador.setPaintLabels(true);
+
+        JLabel etiqueta = new JLabel("Valor actual: 50");
+
+        // 3. Creamos el segundo control deslizante
+        JSlider deslizador2 = new JSlider(-50, 50, 0);
+        deslizador2.setMajorTickSpacing(25);
+        deslizador2.setPaintTicks(true);
+        deslizador2.setPaintLabels(true);
+
+        JLabel etiqueta2 = new JLabel("Segundo valor: 0");
+
+        // -----------------
+        // 4. PROGRAMANDO EL CHANGEListener DEL PRIMER SLIDER
+        // -----------------
+
+        deslizador.addChangeListener(new ChangeListener() {
+            @Override
+            public void stateChanged(ChangeEvent e) {
+
+                int valorActual = deslizador.getValue();
+
+                etiqueta.setText("Valor actual: " + valorActual);
+            }
+        });
+
+        // -----------------
+        // 5. PROGRAMANDO EL CHANGEListener DEL SEGUNDO SLIDER
+        // -----------------
+
+        deslizador2.addChangeListener(new ChangeListener() {
+            @Override
+            public void stateChanged(ChangeEvent e) {
+
+                int valorActual2 = deslizador2.getValue();
+
+                etiqueta2.setText("Segundo valor: " + valorActual2);
+            }
+        });
+
+        // 6. Añadimos los elementos ordenadamente a la ventana
+        ventana.add(new JLabel("Primer deslizador (0 a 100):"));
+        ventana.add(deslizador);
+        ventana.add(etiqueta);
+
+        ventana.add(new JLabel("Segundo deslizador (-50 a 50):"));
+        ventana.add(deslizador2);
+        ventana.add(etiqueta2);
+
+        // 7. Hacemos visible la ventana
+        ventana.setVisible(true);
+    }
+}
