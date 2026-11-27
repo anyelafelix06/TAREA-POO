@@ -1,0 +1,124 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
+public class j51 extends JPanel {
+
+    // Coordenadas anteriores del ratón
+    private int xPrev = -1;
+    private int yPrev = -1;
+
+    // Color inicial del pincel
+    private Color colorActual = Color.WHITE;
+
+    public j51() {
+
+        // Fondo del lienzo
+        setBackground(new Color(45, 45, 45));
+
+        MouseAdapter adaptadorRaton = new MouseAdapter() {
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+                xPrev = e.getX();
+                yPrev = e.getY();
+            }
+
+            @Override
+            public void mouseDragged(MouseEvent e) {
+
+                int xActual = e.getX();
+                int yActual = e.getY();
+
+                Graphics g = getGraphics();
+
+                g.setColor(colorActual);
+                g.drawLine(xPrev, yPrev, xActual, yActual);
+
+                xPrev = xActual;
+                yPrev = yActual;
+
+                g.dispose();
+            }
+        };
+
+        addMouseListener(adaptadorRaton);
+        addMouseMotionListener(adaptadorRaton);
+    }
+
+    // Cambiar color del pincel
+    public void setColorActual(Color nuevoColor) {
+        this.colorActual = nuevoColor;
+    }
+
+    public static void main(String[] args) {
+
+        JFrame ventana = new JFrame("J51 - Mini Paint");
+        ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        ventana.setSize(700, 600);
+        ventana.setLayout(new BorderLayout());
+
+        // Fondo principal
+        ventana.getContentPane().setBackground(Color.BLACK);
+
+        // Crear lienzo
+        j51 lienzo = new j51();
+        ventana.add(lienzo, BorderLayout.CENTER);
+
+        // Barra superior
+        JPanel barraColores = new JPanel(new FlowLayout());
+        barraColores.setBackground(new Color(25, 25, 25));
+
+        // Texto en negritas
+        JLabel titulo = new JLabel("COLOR DEL PINCEL: ");
+        titulo.setForeground(Color.WHITE);
+        titulo.setFont(new Font("Arial", Font.BOLD, 16));
+
+        // Crear botones
+        JButton btnVerde = new JButton("Verde");
+        JButton btnMorado = new JButton("Morado");
+
+        // Estilo de botones
+        JButton[] botones = {
+                btnVerde, btnMorado
+        };
+
+        Color[] colores = {
+                Color.GREEN, new Color(180, 0, 255)
+        };
+
+        for (int i = 0; i < botones.length; i++) {
+
+            botones[i].setFont(
+                    new Font("Arial", Font.BOLD, 14)
+            );
+
+            botones[i].setForeground(Color.WHITE);
+            botones[i].setBackground(colores[i]);
+            botones[i].setFocusPainted(false);
+        }
+
+        // Eventos de los botones
+
+        btnVerde.addActionListener(e ->
+                lienzo.setColorActual(Color.GREEN)
+        );
+
+        btnMorado.addActionListener(e ->
+                lienzo.setColorActual(new Color(180, 0, 255))
+        );
+
+        // Agregar componentes
+        barraColores.add(titulo);
+        barraColores.add(btnVerde);
+        barraColores.add(btnMorado);
+
+        ventana.add(barraColores, BorderLayout.NORTH);
+
+        ventana.setLocationRelativeTo(null);
+        ventana.setVisible(true);
+    }
+}
