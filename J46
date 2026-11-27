@@ -1,0 +1,89 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class J46 {
+
+    // Contador principal
+    private static int contador = 0;
+
+    // Contador adicional de clics
+    private static int clicks = 0;
+
+    public static void main(String[] args) {
+
+        // 1. Creamos la ventana principal
+        JFrame ventana = new JFrame("j46_ControlContador");
+        ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        ventana.setSize(400, 250);
+        ventana.setLayout(new FlowLayout());
+        ventana.setLocationRelativeTo(null);
+
+        // 2. Creamos los botones
+        JButton btnSumar = new JButton("+ Sumar");
+        JButton btnRestar = new JButton("- Restar");
+        JButton btnClick = new JButton("+1 Click");
+        JButton btnReiniciar = new JButton("Reiniciar");
+
+        // 3. Creamos las etiquetas
+        JLabel etiquetaValor = new JLabel("Valor actual: 0");
+        JLabel etiquetaClicks = new JLabel("Clicks realizados: 0");
+
+        // 4. Evento para sumar
+        btnSumar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                contador++;
+                clicks++;
+
+                etiquetaValor.setText("Valor actual: " + contador);
+                etiquetaClicks.setText("Clicks realizados: " + clicks);
+            }
+        });
+
+        // 5. Evento para restar
+        btnRestar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                contador--;
+                clicks++;
+
+                etiquetaValor.setText("Valor actual: " + contador);
+                etiquetaClicks.setText("Clicks realizados: " + clicks);
+            }
+        });
+
+        btnClick.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                clicks++;
+
+                etiquetaClicks.setText("Clicks realizados: " + clicks);
+            }
+        });
+
+        btnReiniciar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                contador = 0;
+                clicks = 0;
+
+                etiquetaValor.setText("Valor actual: " + contador);
+                etiquetaClicks.setText("Clicks realizados: " + clicks);
+            }
+        });
+
+        ventana.add(btnSumar);
+        ventana.add(btnRestar);
+        ventana.add(btnClick);
+        ventana.add(btnReiniciar);
+        ventana.add(etiquetaValor);
+        ventana.add(etiquetaClicks);
+        ventana.setVisible(true);
+    }
+}
